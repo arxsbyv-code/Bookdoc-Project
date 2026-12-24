@@ -6,6 +6,15 @@ let exp = document.querySelector("#experience")
 let imageInp = document.querySelector("#img")
 let priceInp = document.querySelector("#price")
 
+// Mijoz qo'shish
+let formC = document.querySelector(".formCons")
+let doctorName = document.querySelector("#doctorName")
+let nameCostumer = document.querySelector("#nameCostumer")
+let phone = document.querySelector("#phone")
+let disease = document.querySelector("#disease")
+let date = document.querySelector("#date")
+let price = document.querySelector("#priceC")
+
 // Doktor uchun Jadval
 let tdlist = document.querySelector(".td")
 let listCostumer = document.querySelector(".list")
@@ -13,6 +22,8 @@ let listCostumer = document.querySelector(".list")
 // catch uchun va err uchun
 let error = document.querySelector(".error")
 let err = document.querySelector(".err")
+let erro = document.querySelector(".erro")
+erro.style.display = "none"
 err.style.display = "none"
 
 // Doktorlar arrayi
@@ -80,9 +91,11 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
                 listCostumer.innerHTML += `
             <tr>
                 <td>${index + 1}</td>
-                <td>${item.doctorName}
+                <td>${item.doctorName}</td>
                 <td>${item.name}</td>
                 <td>${item.phone}</td>
+                <td>${item.price}</td>
+                <td>${item.disease}</td>
                 <td>${item.date}</td>
             </tr>`
             })
@@ -98,5 +111,30 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
             error.textContent = "Internet error!"
         }
     }
+
+    formC.addEventListener("submit", async (e) =>{
+        e.preventDefault()
+
+        let priceValue = Number(price.value)
+        let doctorNameValue = doctorName.value
+        let namecValue = nameCostumer.value
+        let phoneValue = phone.value
+        let diseaseValue = disease.value
+        let dateValue = date.value
+
+        if(doctorNameValue == "" || namecValue == "" || diseaseValue == "" || dateValue == ""|| priceValue <= 0 || phoneValue.length != 13 || phoneValue.slice(0, 4) != "+998" || isNaN(phoneValue.slice(1))){
+            erro.style.display = "block"
+            erro.style.color = "red"
+        }else{
+            erro.style.display = "none"
+            let result = await fetch(APICos, {
+                method: "POST",
+                headers: {"Content-type":"application/json"},
+                body: JSON.stringify({doctorName: doctorNameValue, name: namecValue, phone: phoneValue, date: dateValue, price: priceValue, disease: diseaseValue})
+            }) 
+            formC.reset()
+            GetCostumer()
+        }
+    })
     GetCostumer()
     GetDoktor()
