@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main - Menu</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <div class="inter continer">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="logo">
+            </a>
+        </div>
+
+        <nav>
+            <a href="../index.html">Bosh menu</a>
+            <a href="../pages/servise.html">Xizmatlar</a>
+            <a href="../pages/doctor.html">Doktorlar</a>
+            <a href="#">Admin Panel</a>
+        </nav>
+        </div>
+    </header>
+
+    <p class="error"></p>
+
+    <div class="admin continer">
+        <form class="form">
+            <input type="text" id="name" placeholder="John">
+            <select id="specialty">
+                <option value="">Select Specialty</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Dentist">Dentist</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Neurologist">Neurologist</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="Ophthalmologist">Ophthalmologist</option>
+                <option value="Surgeon">Surgeon</option>
+                <option value="Orthopedist">Orthopedist</option>
+                <option value="Endocrinologist">Endocrinologist</option>
+                <option value="Gastroenterologist">Gastroenterologist</option>
+                <option value="Urologist">Urologist</option>
+                <option value="Gynecologist">Gynecologist</option>
+                <option value="Therapist">Therapist</option>
+                <option value="Allergist">Allergist</option>
+                <option value="Pulmonologist">Pulmonologist</option>
+                <option value="Otolaryngologist">Otolaryngologist</option>
+            </select>
+            <input type="number" id="experience" placeholder="15 year...">
+            <input type="text" placeholder="htpps://..." id="img">
+            <input type="number" placeholder="Moash..." id="price">
+            <button>Ishga qabul qilish</button>
+        </form>
+
+        <p class="err">Malumot to'liq emas!</p>
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>specialty</th>
+                <th>experience</th>
+                <th>price</th>
+            </tr>
+    </thead>
+        <tbody class="td"></tbody>
+    </table>
+
+    <h1>Mizjozlar</h1>
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>docktor name</th>
+                <th>name</th>
+                <th>phone</th>
+                <th>date</th>
+            </tr>
+    </thead>
+        <tbody class="list"></tbody>
+    </table>
+
+    </div>
+
+    <footer class="footer continer">
+         &copy; 2026 BookDoc
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
