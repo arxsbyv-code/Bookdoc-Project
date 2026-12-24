@@ -74,7 +74,29 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
         GetDoktor()
     })
 
-    
+        function renderCos(){
+            listCostumer.innerHTML = ``
+            costumer.forEach((item, index) =>{
+                listCostumer.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${item.doctorName}
+                <td>${item.name}</td>
+                <td>${item.phone}</td>
+                <td>${item.date}</td>
+            </tr>`
+            })
+        }
 
-
+        async function GetCostumer() {
+        try{
+            let result = await fetch(APICos)
+            costumer = await result.json()
+            renderCos()
+            
+        }catch (err){
+            error.textContent = "Internet error!"
+        }
+    }
+    GetCostumer()
     GetDoktor()
