@@ -19,11 +19,27 @@ let price = document.querySelector("#priceC")
 let tdlist = document.querySelector(".td")
 let listCostumer = document.querySelector(".list")
 
+// Servis uchun
+let crownServis = document.querySelector(".Crownservis")
+let ServisInput = document.querySelector("#servisSearch")
+let servisFor = document.querySelector(".servis")
+
+// Admin servis
+let servisForm = document.querySelector(".servisForm")
+let servisInput = document.querySelector("#servisInp")
+let image = document.querySelector("#rasm")
+let tavsiya = document.querySelector("#tavsiya")
+let servisAdmin = document.querySelector(".servisAdmin")
+let priceMoney = document.querySelector("#priceMoney")
+
 // boxlar statistikasi
 let box1 = document.querySelector(".box1")
 let box2 = document.querySelector(".box2")
 let box3 = document.querySelector(".box3")
 let box4 = document.querySelector(".box4")
+
+// pagelarni tekshirish uchun
+let adminPanel = document.querySelector(".adminPanel")
 
 // search uchun
 let shearchCostumer = document.querySelector("#searchC")
@@ -33,18 +49,24 @@ let searchDoktor = document.querySelector("#search")
 let error = document.querySelector(".error")
 let err = document.querySelector(".err")
 let erro = document.querySelector(".erro")
-erro.style.display = "none"
-err.style.display = "none"
+let er = document.querySelector(".er")
 
-// Doktorlar arrayi 
+// arraylar 
 let docktors = []
 let costumer = []
+let adminServis = []
 
 // Edit uchun
 let editId = null
 let editIdCostumer = null
+let editSer = null
 
+if(adminPanel){
+er.style.display = "none"
+erro.style.display = "none"
+err.style.display = "none"
 // API link
+const APIser = `https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`
 const API = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/docktors`
 const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
 
@@ -272,7 +294,7 @@ async function deleteCostumer(id){
         let total = costumer.reduce((sum, item) => {
             return sum + Number(item.price)
         },0)
-
+                
         box3.innerHTML = `<h2>${total}</h2> <p>Jami toza foyda</p>`
 
         let avera = docktors.reduce((sum, item) =>{
@@ -284,5 +306,110 @@ async function deleteCostumer(id){
         
     }
 
+    function adminrender(){
+        servisAdmin.innerHTML = ``
+        adminServis.forEach((item, index) =>{
+            servisAdmin.innerHTML += `
+            <div class = "servisBox">
+                <img src="${item.img}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p>tavsiya etiladi: ${item.tavsiya}</p>
+                <p>${item.price} so'm</p>
+                <button onclick="deleteStatic('${item.id}')">Delete</button>
+                <button onclick="editStatic(${item.id})">Edit</button>
+            </div>
+            `
+        })
+    }
+
+    async function adminSer() {
+        try{
+            let res = await fetch(APIser)
+            adminServis = await res.json()
+            adminrender()
+        }catch(err){
+            error.textContent = "Internet error!"
+        }
+
+    }
+
+    servisForm.addEventListener("submit", async (e) =>{
+        e.preventDefault()
+
+        let nameSvalue = servisInput.value
+        let imageValue = image.value
+        let tavsiyaValue = tavsiya.value
+        let priceSvalue = Number(priceMoney.value)
+
+        if(imageValue == ""){
+            imageValue = `https://cdn-icons-png.flaticon.com/512/3027/3027537.png`
+        }
+
+        let servise = {
+            name: nameSvalue,
+            img: imageValue,
+            tavsiya: tavsiyaValue,
+            price: priceSvalue
+        }
+
+        if(nameSvalue == "" || tavsiyaValue == "" || priceSvalue <= 0){
+            er.style.display = "block"
+            er.style.color = "red"
+        }else{
+            er.style.display = "none"
+            if(editSer == null){
+                let res = await fetch(APIser, {
+                    method: "POST",
+                    headers: {"Content-type": "application/json"},
+                    body: JSON.stringify(servise)
+                })
+            }else{
+                await fetch(`${APIser}/${editSer}`, {
+                    method: "PUT",
+                    headers: {"Content-type":"application/json"},
+                    body: JSON.stringify(servise)
+                })
+                console.log(editSer);
+                editSer = null
+                servisForm.querySelector("button").textContent = "Qo'shish"
+            }
+                adminSer()
+                servisForm.reset()
+            }
+        })
+
+        
+
+    // block scope yechimi
+
+    window.deleteStatic = async function(id){
+        await fetch(`${APIser}/${id}`,{
+            method: "DELETE"
+        })
+        adminSer()
+    }
+
+        window.editStatic = async function(id) {
+        let ser = adminServis.find((item) => item.id == id)
+
+        servisInput.value = ser.name
+        image.value = ser.img
+        tavsiya.value = ser.tavsiya
+        priceMoney.value = ser.price
+
+        editSer = id
+
+        console.log(editSer);
+        
+
+        servisForm.querySelector("button").textContent = "Saqlash"
+
+    }
+
     GetCostumer()
     GetDoktor()
+    adminSer()
+}   
+
+// API LINK
+// const APIservis = `https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`
