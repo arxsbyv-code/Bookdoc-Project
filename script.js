@@ -33,6 +33,7 @@ let servisAdmin = document.querySelector(".servisAdmin")
 let priceMoney = document.querySelector("#priceMoney")
 
 // boxlar statistikasi
+let static = document.querySelector(".static")
 let box1 = document.querySelector(".box1")
 let box2 = document.querySelector(".box2")
 let box3 = document.querySelector(".box3")
@@ -55,6 +56,11 @@ let er = document.querySelector(".er")
 let docktors = []
 let costumer = []
 let adminServis = []
+
+// Static uchun
+let boxStatic1 = document.querySelector(".boxStatic-1")
+let boxStatic2 = document.querySelector(".boxStatic-2")
+let boxStatic3 = document.querySelector(".boxStatic-3")
 
 // Edit uchun
 let editId = null
@@ -410,6 +416,48 @@ async function deleteCostumer(id){
     GetDoktor()
     adminSer()
 }   
+
+
+if(static){
+
+
+function mainStatistika(){
+    boxStatic1.innerHTML = `
+        <h2>${docktors.length}</h2>
+        <p>Doktorlar</p>
+    `
+
+    boxStatic2.innerHTML = `
+        <h2>${adminServis.length}</h2>
+        <p>Servislar</p>
+    `
+
+    boxStatic3.innerHTML = `
+        <h2>${costumer.length}</h2>
+        <p>Mijozlar</p>
+    `
+}
+
+async function GetStatic() {
+    let res = await fetch(`https://6b2c422d8ba0cd654a3f18bb.mockapi.io/docktors`)
+    docktors = await res.json()
+
+    let res1 = await fetch(`https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`)
+    adminServis = await res1.json()
+
+    let res2 = await fetch(`https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`)
+    costumer = await res2.json()
+
+    mainStatistika()
+}
+GetStatic()
+
+}
+
+
+
+
+
 
 // API LINK
 // const APIservis = `https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`
