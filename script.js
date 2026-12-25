@@ -74,6 +74,7 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
             let res = await fetch(API)
             docktors = await res.json()
             render()
+            statistika()
         }catch (err){
             error.textContent = "Internet error!"
         }
@@ -153,6 +154,7 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
             let result = await fetch(APICos)
             costumer = await result.json()
             renderCos()
+            statistika()
             
         }catch (err){
             error.textContent = "Internet error!"
@@ -262,6 +264,25 @@ async function deleteCostumer(id){
         })
         renderCos(result)
     })
+
+    function statistika(){
+        box1.innerHTML = `<h2>${docktors.length}</h2> <p>Doktorlar soni</p>`
+        box2.innerHTML = `<h2>${costumer.length}</h2> <p>Mijozlar soni</p>` 
+
+        let total = costumer.reduce((sum, item) => {
+            return sum + Number(item.price)
+        },0)
+
+        box3.innerHTML = `<h2>${total}</h2> <p>Jami toza foyda</p>`
+
+        let avera = docktors.reduce((sum, item) =>{
+            return sum + Number(item.experience)
+        },0)
+        let average = docktors.length ? (avera / docktors.length).toFixed(1) : 0
+        
+        box4.innerHTML = `<h2>${average}</h2> <p> O'rtacha tajriba </p>`
+        
+    }
 
     GetCostumer()
     GetDoktor()

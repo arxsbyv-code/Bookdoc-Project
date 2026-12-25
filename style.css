@@ -334,3 +334,15 @@ td button:hover{
     background: #003cff;
     box-shadow: 0 0 8px #8fd4ff;
 }
+
+.statis{
+    background-color: #f6f6ff;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    border-radius: 17px;
+    box-shadow: 0 0 10px #8fd4ff;
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    text-align: center;
+}
