@@ -26,11 +26,22 @@
 
     <p class="error"></p>
 
+    <div class="statis">
+        <div class="box1"></div>
+        <div class="box2"></div>
+        <div class="box3"></div>
+        <div class="box4"></div>
+    </div>
+
     <div class="admin continer">
+        
+    <input type="text" id="search" placeholder="Qidiruv...">
+
+
         <form class="form">
             <input type="text" id="name" placeholder="John">
            <select id="specialty">
-                <option value="">Mutaxassislikni tanlang</option>
+                <option value="" hidden>Mutaxassislikni tanlang</option>
                 <option value="Kardiolog">Kardiolog</option>
                 <option value="Stomatolog">Stomatolog</option>
                 <option value="Pediatr">Pediatr</option>
@@ -64,6 +75,8 @@
                 <th>specialty</th>
                 <th>experience</th>
                 <th>price</th>
+                <th>Edit</th>
+                <th>Delete</th>
             </tr>
     </thead>
         <tbody class="td"></tbody>
@@ -71,13 +84,15 @@
 
     <h1>Mizjozlar</h1>
 
+    <input type="text" id="searchC" placeholder="Qidiruv...">
+
     <form class="formCons">
         <input type="text" id="doctorName" placeholder="Dr. Ali Karimov...">
         <input type="text" id="nameCostumer" placeholder="Jasur...">
         <input type="text" id="phone" placeholder="+998...">
         <input type="number" id="priceC" placeholder="150000...">
             <select id="disease">
-                <option value="">Kasallikni tanlang</option>
+                <option value="" hidden>Kasallikni tanlang</option>
                 <option value="Gipertoniya">Gipertoniya</option>
                 <option value="Tish kariyesi">Tish kariyesi</option>
                 <option value="Migren">Migren</option>
@@ -93,7 +108,7 @@
                 <option value="Bo‘g‘im yallig‘lanishi">Bo‘g‘im yallig‘lanishi</option>
             </select>
         <input type="date" id="date">
-        <button>Add</button>
+        <button>Qo'shish</button>
     </form>
     <p class="erro">Malumot to'liq emas!</p>
 
@@ -107,6 +122,8 @@
                 <th>price</th>
                 <th>disease</th>
                 <th>date</th>
+                <th>Edit</th>
+                <th>Delete</th>
             </tr>
     </thead>
         <tbody class="list"></tbody>

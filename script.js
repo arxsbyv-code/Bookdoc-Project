@@ -19,6 +19,16 @@ let price = document.querySelector("#priceC")
 let tdlist = document.querySelector(".td")
 let listCostumer = document.querySelector(".list")
 
+// boxlar statistikasi
+let box1 = document.querySelector(".box1")
+let box2 = document.querySelector(".box2")
+let box3 = document.querySelector(".box3")
+let box4 = document.querySelector(".box4")
+
+// search uchun
+let shearchCostumer = document.querySelector("#searchC")
+let searchDoktor = document.querySelector("#search")
+
 // catch uchun va err uchun
 let error = document.querySelector(".error")
 let err = document.querySelector(".err")
@@ -26,17 +36,21 @@ let erro = document.querySelector(".erro")
 erro.style.display = "none"
 err.style.display = "none"
 
-// Doktorlar arrayi
+// Doktorlar arrayi 
 let docktors = []
 let costumer = []
+
+// Edit uchun
+let editId = null
+let editIdCostumer = null
 
 // API link
 const API = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/docktors`
 const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
 
-    function render(){
+    function render(data = docktors){
         tdlist.innerHTML =``
-        docktors.forEach((item, index) => {
+        data.forEach((item, index) => {
         tdlist.innerHTML += `
             <tr>
                 <td>${index + 1}</td>
@@ -44,6 +58,12 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
                 <td>${item.specialty}</td>
                 <td>${item.experience}</td>
                 <td>${item.price}</td>
+                <td>
+                    <button onclick="editDoctor(${item.id})">Edit</button>
+                </td>
+                <td>
+                    <button onclick="deleteDoctor(${item.id})">Delete</button>
+                </td>
             </tr>
              `
         })
@@ -75,19 +95,40 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
                 imageValue = `https://png.pngtree.com/png-vector/20220901/ourmid/pngtree-male-doctor-avatar-icon-illustration-png-image_6134271.png`
             }
             err.style.display = "none"
-            let res = await fetch(API, {
+
+            let doctor = {
+                name: nameValue,
+                specialty: selectValue,
+                experience: expValue,
+                avatar: imageValue,
+                 price: priceValue
+            }
+
+            if(editId == null){
+                let res = await fetch(API, {
                 method: "POST",
                 headers: {"Content-type": "application/json"},
-                body: JSON.stringify({name: nameValue, specialty: selectValue, experience:expValue, avatar: imageValue, price: priceValue})
+                body: JSON.stringify(doctor)
             })
+            }else{
+                await fetch(`${API}/${editId}`,{
+                    method: "PUT",
+                    headers: {"Content-type": "application/json"},
+                    body: JSON.stringify(doctor)
+                })
+                editId = null
+
+                form.querySelector("button").textContent = "Ishga qabul qilish"
+
+            }
             form.reset()
         }
         GetDoktor()
     })
 
-        function renderCos(){
+        function renderCos(data = costumer){
             listCostumer.innerHTML = ``
-            costumer.forEach((item, index) =>{
+            data.forEach((item, index) =>{
                 listCostumer.innerHTML += `
             <tr>
                 <td>${index + 1}</td>
@@ -97,6 +138,12 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
                 <td>${item.price}</td>
                 <td>${item.disease}</td>
                 <td>${item.date}</td>
+                <td>
+                    <button onclick="editCostumer(${item.id})">Edit</button>
+                </td>
+                <td>
+                    <button onclick="deleteCostumer(${item.id})">Delete</button>
+                </td>
             </tr>`
             })
         }
@@ -127,14 +174,94 @@ const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
             erro.style.color = "red"
         }else{
             erro.style.display = "none"
+
+        let customer = {
+            doctorName: doctorNameValue,
+            name: namecValue,
+            phone: phoneValue,
+            date: dateValue,
+            price: priceValue,
+            disease: diseaseValue
+        }
+        if(editIdCostumer == null){
             let result = await fetch(APICos, {
                 method: "POST",
                 headers: {"Content-type":"application/json"},
-                body: JSON.stringify({doctorName: doctorNameValue, name: namecValue, phone: phoneValue, date: dateValue, price: priceValue, disease: diseaseValue})
+                body: JSON.stringify(customer)
             }) 
+        }else{
+            await fetch(`${APICos}/${editIdCostumer}`,{
+                method: "PUT",
+                headers: {"Content-type": "application/json"},
+                body: JSON.stringify(customer)
+            })
+        }
+            editIdCostumer = null
             formC.reset()
+            formC.querySelector("button").textContent = "Qo'shish"
             GetCostumer()
         }
     })
+
+    async function deleteDoctor(id) {
+        await fetch(`${API}/${id}`,{
+        method: "DELETE"
+        });
+        GetDoktor()
+    }
+
+    function editDoctor(id){
+    let doctor = docktors.find(item => item.id == id)
+
+    nameInp.value = doctor.name
+    Select.value = doctor.specialty
+    exp.value = doctor.experience
+    imageInp.value = doctor.avatar
+    priceInp.value = doctor.price
+
+    editId = id
+
+    form.querySelector("button").textContent = "Saqlash"
+}
+
+async function deleteCostumer(id){
+    await fetch(`${APICos}/${id}`,{
+        method: "DELETE"
+    });
+    GetCostumer()
+}
+
+    function editCostumer(id){
+        let customer = costumer.find((item) => item.id == id)
+
+        doctorName.value = customer.doctorName
+        nameCostumer.value = customer.name
+        phone.value = customer.phone
+        price.value = customer.price
+        disease.value = customer.disease
+        date.value = customer.date
+
+        editIdCostumer = id
+        formC.querySelector("button").textContent = "Saqlash"
+    }
+
+    searchDoktor.addEventListener("input", () =>{
+        let value = searchDoktor.value.toLowerCase()
+
+        let result = docktors.filter((item) => {
+            return item.name.toLowerCase().includes(value)
+        })
+        render(result)
+    })
+
+    shearchCostumer.addEventListener("input", () => {
+        let value = shearchCostumer.value.toLowerCase()
+
+        let result = costumer.filter((item) => {
+            return item.name.toLowerCase().includes(value)
+        })
+        renderCos(result)
+    })
+
     GetCostumer()
     GetDoktor()
