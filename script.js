@@ -509,10 +509,11 @@ if(doktors_page){
     let bookPhone = document.querySelector("#phone")
     let bookDisease = document.querySelector("#disease")
     let bookingDate = document.querySelector("#date")
+    let search_doktor = document.querySelector("#search_doktor")
 
-    function render(){
+    function render(data = PageForDoctor){
         doctorPage.innerHTML = ``
-        PageForDoctor.forEach((item) =>{
+        data.forEach((item) =>{
             doctorPage.innerHTML += `
                 <div class = "DoctorBox">
                 <img src = "${item.avatar}" alt = "${item.name}">
@@ -527,6 +528,16 @@ if(doktors_page){
             `
         })
     }
+
+    search_doktor.addEventListener("input", () =>{
+        let goTo = search_doktor.value.toLowerCase()
+
+        let goTotek = PageForDoctor.filter((item) => {
+            return item.name.toLowerCase().includes(goTo)
+        })
+        render(goTotek)
+    })
+
 
     async function GetDoctors() {
         try{
