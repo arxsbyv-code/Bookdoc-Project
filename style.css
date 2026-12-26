@@ -847,3 +847,198 @@ td button:hover{
     color: #1e293b;
     margin-bottom: 25px;
 }
+
+/* Planshet */
+@media (max-width: 992px) {
+
+    .continer {
+        padding: 0 20px;
+    }
+
+    nav {
+        gap: 15px;
+        padding-right: 20px;
+    }
+
+    .inter img {
+        width: 160px;
+        padding-left: 20px;
+    }
+
+    .div-inter img {
+        width: 45%;
+    }
+
+    .texts h1 {
+        font-size: 30px;
+    }
+
+    .admin .form,
+    .admin .formCons,
+    .customer .formCons,
+    .servisForm {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .servisAdmin,
+    .Crownservis .servis,
+    .doktors_page .doctor-page {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin table,
+    .customer table {
+        font-size: 12px;
+    }
+}
+
+
+/* Telefon */
+@media (max-width: 768px) {
+
+    .continer {
+        padding: 0 15px;
+    }
+
+    .inter {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .inter img {
+        width: 150px;
+        padding-left: 0;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav a:last-child {
+        padding: 8px;
+    }
+
+    .div-inter {
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+    .div-inter img {
+        width: 100%;
+    }
+
+    .texts {
+        gap: 20px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .texts h1 {
+        font-size: 26px;
+    }
+
+    .static,
+    .statis {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .admin,
+    .customer,
+    .doktors_page {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .admin .form,
+    .admin .formCons,
+    .customer .formCons,
+    .servisForm {
+        grid-template-columns: 1fr;
+    }
+
+    .servisAdmin,
+    .Crownservis .servis,
+    .doktors_page .doctor-page {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .admin table,
+    .customer table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .formConsAdd {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .footer {
+        height: auto;
+        padding: 25px 15px;
+    }
+}
+
+
+/* Kichik telefon */
+@media (max-width: 480px) {
+
+    .servisAdmin,
+    .Crownservis .servis,
+    .doktors_page .doctor-page {
+        grid-template-columns: 1fr;
+    }
+
+    .texts h1 {
+        font-size: 23px;
+    }
+
+    .texts a {
+        width: 100%;
+    }
+
+    .doktors_page .DoctorBox img {
+        height: 230px;
+    }
+
+    .servisBox img,
+    .Crownservis .servisBox img {
+        height: 180px;
+    }
+
+    .servisForm {
+        padding: 15px;
+    }
+
+    .formConsAdd {
+        padding: 15px;
+    }
+
+    .sec h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
