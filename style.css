@@ -553,3 +553,126 @@ td button:hover{
 .servisBox button:last-of-type:hover {
     background: #195db5;
 }
+
+/* Index sahifasidagi servislar */
+.Crownservis {
+    padding: 50px 0;
+}
+
+.Crownservis .servis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Servis kartochkasi */
+.Crownservis .servisBox {
+    background: #ffffff;
+    border: 1px solid #dce7f0;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 5px 18px #18315312;
+    transition: 0.3s;
+}
+
+.Crownservis .servisBox:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #18315325;
+}
+
+.Crownservis .servisBox img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.Crownservis .servisBox h3 {
+    margin: 16px 0 10px;
+    color: #183153;
+    font-size: 22px;
+}
+
+.Crownservis .servisBox p {
+    margin: 8px 0;
+    color: #60758a;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Narx */
+.Crownservis .servisBox p:last-child {
+    margin-top: 15px;
+    color: #1675d1;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Servis qidirish */
+.Crownservis #servisSearch {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px 16px;
+    border: 1px solid #b8cddd;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.Crownservis #servisSearch:focus {
+    outline: none;
+    border-color: #2878e0;
+}
+
+/* Admin paneldagi servislar */
+.servisAdmin {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.servisAdmin .servisBox {
+    background: #ffffff;
+    padding: 18px;
+    border: 1px solid #dce7f0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #18315312;
+}
+
+.servisAdmin .servisBox img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.servisAdmin .servisBox h3 {
+    margin: 15px 0 8px;
+    color: #183153;
+}
+
+.servisAdmin .servisBox p {
+    margin: 8px 0;
+    color: #60758a;
+}
+
+.servisAdmin .servisBox button {
+    padding: 10px 20px;
+    margin: 10px 5px 0 0;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.servisAdmin .servisBox button:first-of-type {
+    background: #e74c3c;
+}
+
+.servisAdmin .servisBox button:last-of-type {
+    background: #2878e0;
+}

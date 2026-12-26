@@ -67,14 +67,15 @@ let editId = null
 let editIdCostumer = null
 let editSer = null
 
-if(adminPanel){
-er.style.display = "none"
-erro.style.display = "none"
-err.style.display = "none"
 // API link
 const APIser = `https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`
 const API = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/docktors`
 const APICos = `https://6b2c422d8ba0cd654a3f18bb.mockapi.io/costumer`
+
+if(adminPanel){
+er.style.display = "none"
+erro.style.display = "none"
+err.style.display = "none"
 
     function render(data = docktors){
         tdlist.innerHTML =``
@@ -454,10 +455,42 @@ GetStatic()
 
 }
 
+if(crownServis){
+    let servisPage = []
 
+    function render(data = servisPage){
+    servisFor.innerHTML = ``
+    data.forEach((item) => {
+        servisFor.innerHTML += `
+            <div class = "servisBox">
+                <img src="${item.img}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p>tavsiya etiladi: ${item.tavsiya}</p>
+                <p>${item.price} so'm</p>
+            </div>
+        `
+    })
+}
 
+    async function GetServise() {
+        try{
+            let res = await fetch(`https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`)
+            servisPage = await res.json()
+            render()
+        }catch(err){
+            error.textContent = "Internet error!"
+        }
+    }
 
+    ServisInput.addEventListener("input", () =>{
+        let sear = ServisInput.value.toLowerCase()
 
+        let sears = servisPage.filter((item) =>{
+            return item.name.toLowerCase().includes(sear)
+        })
+        render(sears)
+    })
 
-// API LINK
-// const APIservis = `https://6b2e4a64e8db50601fe208dd.mockapi.io/servises`
+    GetServise()
+}
+
