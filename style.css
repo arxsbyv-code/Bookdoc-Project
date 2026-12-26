@@ -784,3 +784,66 @@ td button:hover{
 .doktors_page .formConsAdd {
     display: none;
 }
+/* Mijozning qabulga yozilish formasi */
+.formConsAdd {
+    display: none;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.formConsAdd input,
+.formConsAdd textarea,
+.formConsAdd select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.formConsAdd input:focus,
+.formConsAdd textarea:focus,
+.formConsAdd select:focus {
+    border-color: #2196f3;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.15);
+}
+
+.formConsAdd input::placeholder,
+.formConsAdd textarea::placeholder {
+    color: #94a3b8;
+}
+
+.formConsAdd button {
+    width: 100%;
+    padding: 15px;
+    background: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.formConsAdd button:hover {
+    background: #1976d2;
+}
+
+.formConsAdd h2 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 25px;
+}
