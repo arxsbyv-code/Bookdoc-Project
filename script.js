@@ -42,6 +42,11 @@ let box4 = document.querySelector(".box4")
 // pagelarni tekshirish uchun
 let adminPanel = document.querySelector(".adminPanel")
 
+// Doctor Page uchun
+let doctorPage = document.querySelector(".doctor-page")
+let doktors_page = document.querySelector(".doktors_page")
+let search_doktor = document.querySelector("#search_doktor")
+
 // search uchun
 let shearchCostumer = document.querySelector("#searchC")
 let searchDoktor = document.querySelector("#search")
@@ -234,7 +239,7 @@ err.style.display = "none"
         }
     })
 
-    async function deleteDoctor(id) {
+    window.deleteDoctor = async function(id) {
         await fetch(`${API}/${id}`,{
         method: "DELETE"
         });
@@ -255,7 +260,7 @@ err.style.display = "none"
     form.querySelector("button").textContent = "Saqlash"
 }
 
-async function deleteCostumer(id){
+    window.deleteCostumer = async function(id){
     await fetch(`${APICos}/${id}`,{
         method: "DELETE"
     });
@@ -494,3 +499,73 @@ if(crownServis){
     GetServise()
 }
 
+if(doktors_page){
+    let formConsAdd = document.querySelector(".formConsAdd")
+    let PageForDoctor = []
+    let selectDoktor = null
+    let bookPrice = 0
+    // Doctor Page - qabulga yozilish formasi
+    let nameCostumer = document.querySelector("#nameCostumer")
+    let bookPhone = document.querySelector("#phone")
+    let bookDisease = document.querySelector("#disease")
+    let bookingDate = document.querySelector("#date")
+
+    function render(){
+        doctorPage.innerHTML = ``
+        PageForDoctor.forEach((item) =>{
+            doctorPage.innerHTML += `
+                <div class = "DoctorBox">
+                <img src = "${item.avatar}" alt = "${item.name}">
+                <h3>${item.name}</h3>
+                <p>Yo'nalish: ${item.specialty}</p>
+                <p>Tajriba: ${item.experience} yil</p>
+                <h4>${item.price}</h4>
+                <button onclick="openForm(${item.id})">
+                    Qabulga yozilish
+                </button>
+                </div>
+            `
+        })
+    }
+
+    async function GetDoctors() {
+        try{
+            let res = await fetch(`https://6b2c422d8ba0cd654a3f18bb.mockapi.io/docktors`)
+            PageForDoctor  = await res.json()
+            render()
+        }catch(err){
+            error.textContent = "Internet Error"
+        }
+    }
+
+    window.openForm = function(id){
+        selectDoktor = PageForDoctor.find((item) => item.id == id)
+        bookPrice = selectDoktor.price
+
+        formConsAdd.style.display = "block"
+    }
+
+        formConsAdd.addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+                let customer = {
+                    doctorName: selectDoktor.name,
+                    name: nameCostumer.value,
+                    phone: bookPhone.value,
+                    disease: bookDisease.value,
+                    date: bookingDate.value,
+                    price: bookPrice
+                }
+                let res = await fetch(APICos, {
+                    method: "POST",
+                    headers: {"Content-type": "application/json"},
+                    body: JSON.stringify(customer)
+                })
+                if(res.ok){
+                    formConsAdd.reset()
+                    formConsAdd.style.display = "none"
+                }
+        })
+
+    GetDoctors()
+}

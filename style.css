@@ -676,3 +676,111 @@ td button:hover{
 .servisAdmin .servisBox button:last-of-type {
     background: #2878e0;
 }
+/* Doctor Page */
+
+.doktors_page {
+    background: #f6f6ff;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 40px auto;
+    box-shadow: 0 0 10px #8fd4ff;
+}
+
+/* Search */
+
+.doktors_page #search_doktor {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #8fd4ff;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    background: white;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+.doktors_page #search_doktor:focus {
+    border: 1px solid #0073ff;
+}
+
+/* Doctor Grid */
+
+.doktors_page .doctor-page {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Doctor Box */
+
+.doktors_page .DoctorBox {
+    background: white;
+    border: 1px solid #dce5f0;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.doktors_page .DoctorBox:hover {
+    border-color: #0073ff;
+}
+
+/* Doctor Image */
+
+.doktors_page .DoctorBox img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Doctor Name */
+
+.doktors_page .DoctorBox h3 {
+    font-size: 22px;
+    color: #1e293b;
+    margin: 5px 0;
+}
+
+/* Doctor Information */
+
+.doktors_page .DoctorBox p {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Doctor Price */
+
+.doktors_page .DoctorBox h4 {
+    font-size: 20px;
+    color: #0073ff;
+    margin: 5px 0;
+}
+
+/* Doctor Button */
+
+.doktors_page .DoctorBox button {
+    width: 100%;
+    padding: 13px;
+    background: #0073ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: auto;
+}
+
+.doktors_page .DoctorBox button:hover {
+    background: #005dcc;
+}
+
+.doktors_page .formConsAdd {
+    display: none;
+}
